@@ -23,13 +23,13 @@ in these tests, so they check the application logic, not model quality.
 |---|---|---|
 | Chunking | size limit, no lost words, overlap, no-space text, bad settings, page numbers | Pass |
 | PDF parsing | page numbers, corrupt file, no text, page limit | Pass |
-| Gemini wrapper | vector normalising, retry on 429, no retry on 400 | Pass |
+| Gemini wrapper | vector normalising, retry on 429, no retry on 400, busy model falls back to the next model, stuck call abandoned after the deadline | Pass |
 | Upload | processed, non-PDF 415, too large 413, duplicate 409, failure then retry, scanned PDF | Pass |
 | Retrieval and answers | correct file and page, document filter, unrelated question skips LLM | Pass |
 | Grounding | model says not found, invented citation, missing citation | Pass |
 | Isolation | another session cannot list, open, delete or search a document | Pass |
 | Other API | health, delete with cascade, history, invalid input, missing header, AI failure 502 | Pass |
-| **Backend total** | **33** | **33 passed** |
+| **Backend total** | **35** | 33 passed on 28 Nov; on 29 Nov 2 tests were added (fallback, deadline) and the 14 unit tests re-run: 14 passed. The 21 database-backed API tests were not re-run after this change |
 | Frontend API client | session id, error text, request format, network failure | 4 passed |
 | Frontend build | `vite build` | Succeeded |
 
@@ -50,7 +50,8 @@ pgvector 0.8.2, private Storage bucket) and the real Gemini API (`gemini-embeddi
 | What is the company's stock price? | refused | - | PASS |
 | Who won the 2011 Cricket World Cup? | refused | - | PASS |
 
-**6/6 passed.**
+**6/6 passed.** Re-run after adding model fallback, while `gemini-3.5-flash` was returning
+429/503: 6/6 passed, with `gemini-3.5-flash-lite` answering when the main model was busy.
 
 **Deployed run (Railway):** not run yet. After deployment run
 `python scripts/smoke_test.py <railway-url>` and paste the output here.

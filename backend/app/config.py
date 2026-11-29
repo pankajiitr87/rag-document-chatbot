@@ -13,6 +13,9 @@ class Settings(BaseSettings):
 
     gemini_api_key: str
     gemini_chat_model: str = "gemini-3.5-flash"
+    # Tried in order when the chat model is overloaded (503) or times out.
+    gemini_fallback_models: str = "gemini-3.5-flash-lite,gemini-flash-lite-latest"
+    gemini_timeout_s: float = 20  # per chat attempt; a stuck call is abandoned after this
     gemini_embed_model: str = "gemini-embedding-001"
     embed_dim: int = 768  # must match vector(768) in schema.sql
 

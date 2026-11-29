@@ -75,6 +75,41 @@ def test_rate_limit_is_retried(monkeypatch):
     assert ai_module.with_retry(call) == "ok"
 
 
+def test_busy_chat_model_falls_back_to_next_model(monkeypatch):
+    monkeypatch.setattr(ai_module.time, "sleep", lambda s: None)
+    tried = []
+
+    class Response:
+        text = '{"found": true, "answer": "24 days [1]", "cited_sources": [1]}'
+
+    class Models:
+        def generate_content(self, model, contents, config):
+            tried.append(model)
+            if model == "busy-model":
+                raise api_error(503)
+            return Response()
+
+    client = ai_module.GeminiClient.__new__(ai_module.GeminiClient)
+    client.client = type("C", (), {"models": Models()})()
+    client.chat_models = ["busy-model", "spare-model"]
+
+    answer = client.generate("system", "prompt")
+    assert answer.cited_sources == [1]
+    assert tried == ["busy-model"] * ai_module.ATTEMPTS_PER_CHAT_MODEL + ["spare-model"]
+
+
+def test_stuck_call_is_abandoned_after_deadline():
+    import threading
+    import time
+
+    release = threading.Event()
+    start = time.monotonic()
+    with pytest.raises(ai_module.AIError):
+        ai_module.with_retry(lambda: release.wait(30), attempts=1, timeout=0.2)
+    assert time.monotonic() - start < 5
+    release.set()
+
+
 def test_bad_request_is_not_retried():
     calls = []
 

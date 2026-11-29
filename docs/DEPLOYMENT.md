@@ -57,3 +57,5 @@ python scripts/smoke_test.py https://YOUR-BACKEND.up.railway.app
 | Document fails with "AI service failed" | Railway logs: key, quota, or model name |
 | Gemini 404 or 400 errors | Check `GEMINI_CHAT_MODEL` is available to your key; the API version is set in `backend/app/ai.py` |
 | Everything answers "not found" | Lower `MIN_SIMILARITY`, for example to 0.4 |
+| Slow answers, logs show `trying the next model` | The main Gemini model is busy (429/503); the fallback in `GEMINI_FALLBACK_MODELS` answered. No action needed |
+| `ValidationError ... Field required` in Deploy Logs | Variables were not added to the service (service > Variables tab), or not deployed |

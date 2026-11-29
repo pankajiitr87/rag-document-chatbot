@@ -36,7 +36,14 @@ async def lifespan(app: FastAPI):
     app.state.services = Services(
         db=db,
         storage=SupabaseStorage(s.supabase_url, s.supabase_service_key, s.supabase_bucket),
-        ai=GeminiClient(s.gemini_api_key, s.gemini_chat_model, s.gemini_embed_model, s.embed_dim),
+        ai=GeminiClient(
+            s.gemini_api_key,
+            s.gemini_chat_model,
+            s.gemini_embed_model,
+            s.embed_dim,
+            fallback_models=[m.strip() for m in s.gemini_fallback_models.split(",") if m.strip()],
+            timeout_s=s.gemini_timeout_s,
+        ),
     )
     yield
     db.close()

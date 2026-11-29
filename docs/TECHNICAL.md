@@ -29,6 +29,8 @@ embed question -> cosine search (top 6) -> drop weak matches -> prompt with numb
 | Embedding model | `gemini-embedding-001`, 768 dimensions | Supports separate document and query task types |
 | Vector index | HNSW, cosine distance | Fast approximate search |
 | Chat model | `gemini-3.5-flash` (env setting) | Fast, supports JSON schema output; `gemini-3.8-flash` timed out (504) in testing |
+| Fallback chat models | `gemini-3.5-flash-lite`, `gemini-flash-lite-latest` | Tried in order when the main model returns 429/503/504 or times out |
+| Gemini call limit | 20 s per chat attempt (60 s per embedding batch), 2 attempts per model | A stuck call is abandoned, so a request cannot hang |
 | Top K / minimum similarity | 6 / 0.5 | Starting values, not tuned on a benchmark |
 
 ## Guarding against wrong answers
