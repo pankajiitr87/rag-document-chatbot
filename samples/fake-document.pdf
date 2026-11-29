@@ -1,0 +1,3 @@
+This is a plain text file renamed to .pdf.
+It is used to check that the backend rejects files that are not real PDFs,
+even when the file name ends in .pdf.
