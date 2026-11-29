@@ -2,3 +2,5 @@ node_modules/
 dist/
 .env*
 !.env.example
+# Only the public backend URL, read by Vite for production builds. No secrets here.
+!.env.production
