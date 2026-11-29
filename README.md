@@ -11,7 +11,7 @@ Upload PDFs, ask questions, and get answers taken from those PDFs, with file and
 | LLM and embeddings | Google Gemini API | Google |
 
 **Live links** (fill in after deployment)
-- App:
+- App: https://pankaj-rag-chatbot.vercel.app
 - API: https://rag-document-chatbot-production-f0a4c0dd.up.railway.app (interactive docs at `/docs`)
 - Demo video:
 
