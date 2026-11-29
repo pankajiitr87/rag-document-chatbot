@@ -73,11 +73,13 @@ never returned made `/api/chat` hang (the client timed out after 90-300 s). The 
 Gemini call a hard deadline and falls back to another model when the main one is busy.
 
 ## Manual checks on the deployed app
+Run on 29 November 2026 at https://pankaj-rag-chatbot.vercel.app (backend on Railway).
+
 | Check | Result |
 |---|---|
-| Upload `samples/sample-handbook.pdf`; status becomes ready | |
-| Ask about annual leave; answer cites page 2 | |
-| Click the citation; PDF opens at page 2 | |
-| Ask something not in the PDF; it refuses | |
-| Upload a non-PDF; clear error | |
-| Delete the document; it disappears | |
+| Upload `samples/sample-handbook.pdf`; status becomes ready | Pass |
+| Ask about annual leave; answer cites page 2 | Pass |
+| Click the citation; PDF opens at page 2 | Pass |
+| Ask something not in the PDF; it refuses | Pass |
+| Upload a non-PDF (`samples/fake-document.pdf`, `samples/notes.txt`); clear error "Only PDF files are accepted." (HTTP 415) | Pass |
+| Delete the document; it disappears | Pass |
