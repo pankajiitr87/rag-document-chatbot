@@ -10,6 +10,11 @@ Upload PDFs, ask questions, and get answers taken from those PDFs, with file and
 | File storage | Supabase Storage (private bucket) | Supabase |
 | LLM and embeddings | Google Gemini API | Google |
 
+**Why React with Vite rather than Next.js:** the brief allows "Next.js / React". All server work
+(upload, RAG, keys) is in the FastAPI backend, so the frontend is a client-side app with no server
+code of its own. Vite builds it to static files that Vercel serves directly. Next.js would add a
+second server layer that this design does not need.
+
 **Live links** (fill in after deployment)
 - App: https://pankaj-rag-chatbot.vercel.app
 - API: https://rag-document-chatbot-production-f0a4c0dd.up.railway.app (interactive docs at `/docs`)
