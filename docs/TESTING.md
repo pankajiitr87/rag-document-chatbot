@@ -53,8 +53,24 @@ pgvector 0.8.2, private Storage bucket) and the real Gemini API (`gemini-embeddi
 **6/6 passed.** Re-run after adding model fallback, while `gemini-3.5-flash` was returning
 429/503: 6/6 passed, with `gemini-3.5-flash-lite` answering when the main model was busy.
 
-**Deployed run (Railway):** not run yet. After deployment run
-`python scripts/smoke_test.py <railway-url>` and paste the output here.
+**29 November 2026, deployed backend on Railway**
+(`https://rag-document-chatbot-production-f0a4c0dd.up.railway.app`), same Supabase project and
+Gemini key. Command: `python scripts/smoke_test.py https://rag-document-chatbot-production-f0a4c0dd.up.railway.app`
+
+| Question | Expected | Got page(s) | Result |
+|---|---|---|---|
+| How many days of paid annual leave do full-time employees get? | '24', page 2 | [2] | PASS |
+| How many unused leave days can be carried forward? | '8', page 2 | [2] | PASS |
+| What is the daily meal allowance for domestic travel? | '800', page 3 | [3] | PASS |
+| When can a new joiner start working remotely? | '3', page 4 | [4] | PASS |
+| What is the company's stock price? | refused | - | PASS |
+| Who won the 2011 Cricket World Cup? | refused | - | PASS |
+
+**6/6 passed.**
+
+Issue found and fixed during deployment testing: before commit `363d77f`, a Gemini request that
+never returned made `/api/chat` hang (the client timed out after 90-300 s). The fix gives each
+Gemini call a hard deadline and falls back to another model when the main one is busy.
 
 ## Manual checks on the deployed app
 | Check | Result |

@@ -12,7 +12,7 @@ Upload PDFs, ask questions, and get answers taken from those PDFs, with file and
 
 **Live links** (fill in after deployment)
 - App:
-- API:
+- API: https://rag-document-chatbot-production-f0a4c0dd.up.railway.app (interactive docs at `/docs`)
 - Demo video:
 
 ## Features
